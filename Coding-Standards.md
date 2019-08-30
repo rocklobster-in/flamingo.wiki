@@ -54,3 +54,41 @@ if ( $a < 1 and 2 < $b or $c < 3 and 4 < $d ) {
 The conditional expression will become clearer and less confusing if you use `and` and `or`.
 
 `and` and `or` work identically as `&&` and `||`, however, they have lower [precedence](https://www.php.net/manual/en/language.operators.precedence.php).
+
+## Blank Line Usage
+
+For readability, always insert a blank line before and after a control structure (if, while, foreach, etc.).
+
+```
+do_something();
+
+if ( cond ) {
+  do_another_thing();
+}
+
+$var = "value";
+```
+
+When you add a comment line before lines the comment explains, insert a blank line before the comment line.
+
+```
+do_something();
+
+// this comment line explains following lines
+$var = "value";
+```
+
+Exceptional cases are the first and last line in a function definition. You don't need blank lines there.
+
+```
+function flamingo_do_something() {
+  // this comment line explains following lines
+  $var = "value";
+
+  if ( cond ) {
+    do_another_thing();
+  }
+}
+```
+
+The golden rule is this - use blank lines aggressively when it makes the code more readable.
