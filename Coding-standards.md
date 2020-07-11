@@ -1,6 +1,6 @@
 In WordPress plugin development we basically follow [WordPress Coding Standards](https://make.wordpress.org/core/handbook/best-practices/coding-standards/), but for some parts we have our own coding standards and styles. 
 
-## Add Action/Filter Just Before the Function Definition
+## Add action/filter just before the function definition
 
 Call `add_action()` or `add_filter()` first, then define the callback function.
 
@@ -19,7 +19,7 @@ At the time `add_action()` or `add_filter()` is called, it doesn't check if the 
 When you register a single function to multiple hooks and feel this coding standard isn't applicable, you can simply ignore it.
 
 
-## Always Pass 4 Parameters to add_action() and add_filter()
+## Always pass 4 parameters to add_action() and add_filter()
 
 Pass up to the fourth parameter and explicitly set [`$accepted_args`](https://developer.wordpress.org/reference/functions/add_action/).
 
@@ -55,7 +55,7 @@ The conditional expression will become clearer and less confusing if you use `an
 
 `and` and `or` work identically as `&&` and `||`, however, they have lower [precedence](https://www.php.net/manual/en/language.operators.precedence.php).
 
-## Blank Line Usage
+## Blank line usage
 
 For readability, always insert a blank line before and after a control structure (if, while, foreach, etc.).
 
@@ -92,3 +92,17 @@ function flamingo_do_something() {
 ```
 
 The golden rule is this - use blank lines aggressively when it makes the code more readable.
+
+## No indent in the middle of a line
+
+We use indentation only at the beginning of a line. Using indentation in the middle of a line doesn't improve readability much and only becomes troublesome when you add a line next to it.
+
+```
+// don't code like this!
+array(
+  'bla'             => "Bla",
+  'bla_bla'         => "Bla bla",
+  'bla_bla_bla'     => "Bla bla bla",
+  'bla_bla_bla_bla' => "Bla bla bla bla",
+);
+```
